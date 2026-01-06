@@ -28,10 +28,10 @@
    init : Int x Int -> Position
      Crée une position à partir de coordonnées.
 
-   getX : Position -> Int
+   X : Position -> Int
      Retourne l'abscisse.
 
-   getY : Position -> Int
+   Y : Position -> Int
      Retourne l'ordonnée.
 
    estAdjacente : Position x Position -> Bool
@@ -65,9 +65,9 @@
      Vérifie si une carte peut être légalement posée à une position donnée.
      Post : Retourne Vrai si et seulement si TOUTES les conditions suivantes sont réunies :
                - Le plateau est vide ou la position est adjacente à au moins une carte déjà posée.
-               - La case est vide.
-               - La case est occupée par une carter de valeur inférieure.
-               - L'ajout de cette position ne doit pas rendre lataille supérieure à 6x6
+               - La case est vide ou La case est occupée par une carter de valeur inférieure et de couleurs différentes.
+               - L'ajout de cette position ne doit pas rendre la taille supérieure à 6x6
+
 
    aUnAlignement : Plateau x Couleur -> Bool
      Vérifie la victoire d'une manche.
@@ -91,6 +91,7 @@
 
    init : Couleur -> Joueur
      Crée un joueur avec une pioche complète et mélangée.
+     Pre : la couleur est valide et unique pour chaque joueur
      Post : le joueur a une couleur.
      Post : le joueur a 18 cartes.
 
@@ -118,6 +119,7 @@
 
    init : String x String -> Partie
      Initialise une nouvelle partie entre deux joueurs avec leurs noms.
+     Pre : chaines de de caractères non vide et distinctes pour les noms des joueurs
      Post : Score J1 = 0, Score J2 = 0.
      Post : Manche 1 prête à démarrer.
      Post : Plateau vide.
@@ -138,21 +140,25 @@
             - Le joueur courant a sa carte retirée de sa pioche.
             - Le tour passe à l'autre joueur (sauf victoire).
 
-   resultatManche : Partie -> Resultat
+   resultatManche : Partie -> Couleur | Vide
      Analyse plateau pour savoir si la manche est finie.
-     Post : Retourne victoire pour un couleur si elle a gagné (aUnAlignement).
-     Post : Retourne egalité si plateau plein ou plus de cartes.
-     Post : Retourne continue.
+     Post : Retourne la couleur gagnante pour un couleur si elle a gagné (aUnAlignement).
+     Post : Retourne la couleur gagnante pour une couleur ayant le plus de ligne de 3 si l'un des joueurs n'a plus de cartes ou que le plateau est plein.
+     Post : Retourne la couleur gagnante en cas d'égalité si les deux joueurs ont le même nombre de lignes de 3 mais que la plus petite somme des points d'une meme ligne de 3 d'un des joueurs est plus petite.
+     Post : Retourne Vide si égalité parfaite.
 
-   nouvelleManche : Partie x Couleur -> Partie
+   nouvelleManche : Partie x Joueur -> Partie
      Prépare le jeu pour la manche suivante.
      Post : Si un gagnant est donné, son score +1.
      Post : Le plateau est vidé.
+     Post : La plus haute carte du gagnant est posée au centre.
+     Post : Le perdant commence.
      Post : Nouvelles pioches pour les joueurs.
      Post : Le joueur qui commence change
 
    estPartieGagnee : Partie -> Joueur | Vide
      Vérifie si la partie complète est terminée.
+     Pre : au moins une manche jouée.
      Post : joueur gagne si score = 2.
      Post : Retourne Vide sinon.
 
