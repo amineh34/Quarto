@@ -2,6 +2,8 @@
 //  Projet Piscine 2025 - Polytech Montpellier
 
 //  TYPE : CARTE
+// - invariant : - La valeur d'une carte doit être comprise entre 1 et 9 inclus.
+//               - La couleur d'une carte doit être une des couleurs définies dans le type Couleur. 
 
 /*
    init : Couleur x Int -> Carte
@@ -16,12 +18,13 @@
      Retourne la valeur faciale de la carte.
 
    estSuperieure : Carte x Carte -> Bool
-     Compare la valeur de deux cartes.
+     Compare la valeur de deux cartes strictement.
      Post : Retourne Vrai si valeur1 > valeur2
 */
 
 
 //  TYPE : POSITION
+// invariant : - Les coordonnées doivent être comprises entre 0 et 5 inclus.
 
 /*
 
@@ -40,7 +43,8 @@
 
 
 //  TYPE : PLATEAU
-
+// invariant : - Le plateau ne peut pas contenir plus de 36 cartes (6x6).
+//             - Il n'y a qu'une seule carte visible par position.
 /*
 
    init : -> Plateau
@@ -86,7 +90,9 @@
 
 
 //  TYPE : JOUEUR
-
+// invariant : - Le joueur possède une couleur unique.
+//             - 0 < nombre de cartes <= 18
+//             - Les cartes du joueur sont toutes de la couleur du joueur.
 /*
 
    init : Couleur -> Joueur
@@ -114,7 +120,9 @@
 
 
 //  TYPE : PARTIE
-
+// invariant : - Le score de chaque joueur est entre 0 et 2 inclus.
+//             - Un des deux joueurs est toujours le joueur courant.
+//             - Il y a toujour 2 joueurs distincts.
 /*
 
    init : String x String -> Partie
@@ -132,6 +140,7 @@
 
    scoreJoueur : Partie x Couleur -> Int
      Retourne le nombre de manches gagnées par un joueur.
+     Post : 0 <= score <= 2
 
    jouerTour : Partie x Position -> Partie
      Le joueur courant joue son tour.
@@ -140,12 +149,12 @@
             - Le joueur courant a sa carte retirée de sa pioche.
             - Le tour passe à l'autre joueur (sauf victoire).
 
-   resultatManche : Partie -> Couleur | Vide
+   resultatManche : Partie -> Joueur | Vide
      Analyse plateau pour savoir si la manche est finie.
-     Post : Retourne la couleur gagnante pour un couleur si elle a gagné (aUnAlignement).
-     Post : Retourne la couleur gagnante pour une couleur ayant le plus de ligne de 3 si l'un des joueurs n'a plus de cartes ou que le plateau est plein.
-     Post : Retourne la couleur gagnante en cas d'égalité si les deux joueurs ont le même nombre de lignes de 3 mais que la plus petite somme des points d'une meme ligne de 3 d'un des joueurs est plus petite.
-     Post : Retourne Vide si égalité parfaite.
+     Post : Retourne le joueur gagnant si un joueur a gagné (aUnAlignement).
+     Post : Retourne le joueur ayant le plus de ligne de 3 si l'un des joueurs n'a plus de cartes ou que le plateau est plein.
+     Post : Retourne le joueur gagnant en cas d'égalité si les deux joueurs ont le même nombre de lignes de 3 mais que la plus petite somme des points d'une meme ligne de 3 d'un des joueurs est plus petite.
+     Post : Retourne Vide si égalité parfaite (probabilité extremement faible).
 
    nouvelleManche : Partie x Joueur -> Partie
      Prépare le jeu pour la manche suivante.
