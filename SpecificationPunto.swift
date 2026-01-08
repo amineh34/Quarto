@@ -1,5 +1,10 @@
 //  SpecificationPunto.swift
 //  Projet Piscine 2025 - Polytech Montpellier
+//  HALHALI Amine & BARTHELEMY Elliot
+
+//  TYPE : COULEUR
+// invariant : - Les couleurs choisis définitives
+//  Définition : Ensemble fini des couleurs possibles pour les cartes et les joueurs.
 
 //  TYPE : CARTE
 // - invariant : - La valeur d'une carte doit être comprise entre 1 et 9 inclus.
@@ -170,4 +175,29 @@
      Pre : au moins une manche jouée.
      Post : joueur gagne si score = 2.
      Post : Retourne Vide sinon.
+*/
 
+/*
+Scénario :
+    Une partie est initialisée entre deux joueurs.
+    Les joueurs peuvent choisir leur couleur.
+
+    Une manche se lance :
+
+      Chaque joueur se voit distribuer une pioche de 18 cartes de sa couleur.
+      Le plateau est vide.
+
+      Les joueurs peuvent commencer à jouer à tour de rôle :
+        Tour d'un joueur :
+        Le joueur courant regarde la carte au sommet de sa pioche.
+        Le joueur choisit une position valide sur le plateau pour poser la carte.
+        La carte est posée sur le plateau, recouvrant éventuellement une carte existante.
+        La carte est retirée de la pioche du joueur.
+        Le tour passe à l'autre joueur.
+        Après chaque tour, le plateau est vérifié pour un alignement de 5 cartes de la même couleur.
+        Fin de manche :
+        Lorsqu'un joueur aligne 5 cartes de sa couleur, il remporte la manche et son score augmente de 1.
+        Si le plateau est plein ou si un joueur n'a plus de cartes, la manche se termine.
+
+    La partie continue jusqu'à ce qu'un joueur atteigne un score de 2, remportant ainsi la partie.
+*/
