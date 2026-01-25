@@ -43,14 +43,12 @@ struct Joueur: JoueurP {
     /// - Parameter piece: La pièce à prendre.
     /// - Note: Conformément à la spécification, cette méthode change le résultat de `piece_en_main`.
     public mutating func prend_la_piece(piece: Piece) {
-        // Optionnel : assert(self.piece == nil, "Le joueur a déjà une pièce")
         self.piece = piece
     }
 
     /// Supprime la pièce de la main du joueur.
     /// - Note: Conformément à la spécification, après cet appel, `piece_en_main` renvoie `nil`.
     public mutating func perd_la_piece() {
-        // Optionnel : assert(self.piece != nil, "Le joueur n'a aucune pièce à perdre")
         self.piece = nil
     }
 }
