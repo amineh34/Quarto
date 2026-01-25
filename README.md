@@ -6,7 +6,7 @@ Moteur de jeu Quarto fonctionnant en ligne de commande.
 Pour compiler tous les fichiers ensemble sous Linux et lancer le jeu :
 Bash
 
-swiftc *.swift -o quarto && ./quarto
+swiftc cuarto/*.swift -o quarto && ./quarto
 
 🛠 Utilisation
 
