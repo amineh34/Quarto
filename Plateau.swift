@@ -1,6 +1,7 @@
 import Foundation
 
 // Protocole définissant le comportement du plateau de Quarto.
+
 public protocol PlateauProtocol {
     // Invariant: Le plateau est de taille 4x4.
     // est_vide: Plateau -> bool
@@ -18,7 +19,7 @@ public protocol PlateauProtocol {
     // Accède à la case aux coordonnées données.
     // Précondition : 0 <= line < 4, 0 <= column < 4.
     // get : p[a,b].
-    subscript(line: Int, column: Int) -> CaseProtocol { get }
+    subscript (line: Int, column: Int) -> CaseProtocol { get }
 
     // Modifie ce qu'il y a dans la case en (line, column).
     // p[a,b] = Piece
@@ -39,6 +40,7 @@ public struct Plateau: PlateauProtocol {
 
     // init: -> Plateau
     // Crée un plateau vide de 16 cases vides.
+
     public init() {
         self.cases = Array(repeating: Case(), count: size * size)
     }
@@ -58,6 +60,7 @@ public struct Plateau: PlateauProtocol {
     }
 
     // Fonction pour trouver index avec coordonnées
+
     private func index(line: Int, column: Int) -> Int {
         precondition(line >= 0 && line < size, "Index de ligne hors limites")
         precondition(column >= 0 && column < size, "Index de colonne hors limites")
@@ -143,12 +146,10 @@ public struct Plateau: PlateauProtocol {
 
         for i in 0 ..< pieces.count {
             // deballage (parce que on vérifie nul avant)
-            let p = pieces[i] !
-
-    // Taille
-    if p.estGrand == false {
+            let p = pieces[i] ! // Taille if p.estGrand == false {
     toutGrand = false
 }
+
 if p.estGrand == true {
     toutPetit = false
 }
@@ -178,11 +179,8 @@ if p.estRempli == true {
 }
 }
 
-// Si au moins une des caractéristiques est commune à toutes les pièces
-if toutGrand || toutPetit || toutClair || toutSombre || toutCarre || toutRond || toutRempli || toutVide {
+// Si au moins une des caractéristiques est commune à toutes les pièces if toutGrand || toutPetit || toutClair || toutSombre || toutCarre || toutRond || toutRempli || toutVide {
 return true
-}
-
-return false
+} return false
 }
 }
