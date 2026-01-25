@@ -1,5 +1,3 @@
-// --- LOGIQUE D'AFFICHAGE ---
-
 let tableauPiecesAffichage = ["p⚫","p🕳️","p⬛","p🔲","p⚪","pO","p⬜","p🔳","g⚫","g🕳️","g⬛","g🔲","g⚪","gO","g⬜","g🔳"]
 
 func pieceToIndex(piece: Piece) -> Int {
@@ -13,6 +11,7 @@ func pieceToIndex(piece: Piece) -> Int {
 
 func afficherPlateau(plateau: Plateau) {
     print("\n   0    1    2    3")
+    // Invariant : Toutes les lignes précédentes ont déjà été affichées dans la console
     for y in 0..<4 {
         var ligne = "\(y) "
         for x in 0..<4 {
@@ -50,7 +49,7 @@ while !jeu.jeu_fini().estFini {
     print("TOUR DE : \(jeu.joueur_actuel.nom)")
     afficherPlateau(plateau: jeu.plateau)
     
-    // ÉTAPE 1 : Pose de la pièce (si le joueur en a une en main)
+    // Pose de la pièce (si le joueur en a une en main)
     if let pEnMain = jeu.joueur_actuel.piece_en_main() {
         print("\nVous devez poser : \(tableauPiecesAffichage[pieceToIndex(piece: pEnMain)])")
         print("Coordonnées (x y) :")
@@ -65,7 +64,7 @@ while !jeu.jeu_fini().estFini {
     }
     if jeu.jeu_fini().estFini { break }
     
-    // ÉTAPE 3 : Choix de la pièce pour l'adversaire
+    // Choix de la pièce pour l'adversaire
     print("\nPièces disponibles en réserve :")
     let reste = jeu.pieces_restantes
     for i in 0...(15-jeu.plateau.count) {

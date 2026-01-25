@@ -52,6 +52,7 @@ public struct Plateau: PlateauProtocol {
     public func estGagnant(line: Int, column: Int) -> Bool {
         // Ligne
         var piecesLigne: [Piece?] = []
+        // Invariant : le tableau piecesLigne contient les pièces situées aux coordonnées line,0 à line,c-1
         for c in 0 ..< size {
             piecesLigne.append(self[line, c].piece)
         }
@@ -61,6 +62,7 @@ public struct Plateau: PlateauProtocol {
 
         // Colonne
         var piecesColonne: [Piece?] = []
+        // Invariant : le tableau piecesColonne contient les pièces situées aux coordonnées 0,columns à l-1, column
         for l in 0 ..< size {
             piecesColonne.append(self[l, column].piece)
         }
@@ -71,6 +73,7 @@ public struct Plateau: PlateauProtocol {
         // Diagonale
         if line == column {
             var piecesDiag1: [Piece?] = []
+            // Invariant : le tableau piecesDiag1 contient les pièces situées aux coordonnées 0,0 à i-1,i-1
             for i in 0 ..< size {
                 piecesDiag1.append(self[i, i].piece)
             }
@@ -82,6 +85,7 @@ public struct Plateau: PlateauProtocol {
         // Anti-Diagonale
         if line + column == size - 1 {
             var piecesDiag2: [Piece?] = []
+            // Invariant : le tableau piecesDiag2 contient les pièces situées aux coordonnées 0,size-1 à i-1,size-1-(i-1)
             for i in 0 ..< size {
                 piecesDiag2.append(self[i, size - 1 - i].piece)
             }
@@ -95,6 +99,7 @@ public struct Plateau: PlateauProtocol {
 
     private func verifierAlignement(pieces: [Piece?]) -> Bool {
         // Vérification de la présence de 4 pièces
+        // Invariant : Quand on est au N-ieme élément, toutes les pièces précédentes ont été vérifiées et aucune n'est nil
         for piece in pieces {
             if piece == nil {
                 return false
@@ -110,6 +115,7 @@ public struct Plateau: PlateauProtocol {
         var toutRempli = true
         var toutVide = true
 
+        // Invariant A : Pour chaque attribut et boolean associé, le boolean est true si toutes les pièces examinées possèdent l'attribut en question
         for i in 0 ..< pieces.count {
             guard let p = pieces[i] else { return false }
             
