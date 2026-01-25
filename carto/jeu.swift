@@ -27,17 +27,19 @@ protocol JeuP {
     /// Exécute un tour de jeu (Pose).
     /// - Precondition: !jeu_fini().
     /// - Postcondition: Modifie pieces_restantes, joueur_actuel, nb_tour. Peut modifier jeu_fini.
-    mutating func tour(x: Int, y: Int,piece:Piece)
+    mutating func tour(x: Int, y: Int)
 }
 
 struct Jeu : JeuP {
 
+    //implémentation des variables strocké et privé et public 
+    //correspond au joueurs 1 et 2
     private var j1 : Joueur
 
     private var j2 : Joueur
-
+    //stockage de la position de la dernière pièce posée afin de vérifier la victoire
     private var positionDernierePiece : (x: Int, y: Int)
-
+    //le reste sert à implémenter les variables et fonctions du protocole
     public private(set) var plateau : Plateau
 
     public private(set) var joueur_actuel : Joueur
@@ -46,6 +48,7 @@ struct Jeu : JeuP {
 
     public private(set) var pieces_restantes : [Piece]
 
+    //initialisation d'une nouvelle partie entre deux joueurs
     init(joueur1: Joueur, joueur2: Joueur) {
         self.j1 = joueur1
         self.j2 = joueur2
@@ -58,7 +61,7 @@ struct Jeu : JeuP {
             self.pieces_restantes[i] = Piece(estGrand: (i & 8 != 0), estClair: (i & 4 != 0), estCarre: (i & 2 != 0), estRempli: (i & 1 != 0))
         }
     }
-
+    //vérifie si la partie est finie
     func jeu_fini() -> (estFini: Bool, gagnant: Joueur?) {
         let jeu_fini = plateau.estGagnant(line: positionDernierePiece.x, column: positionDernierePiece.y) || nb_tour >= 16
         if jeu_fini {
@@ -71,10 +74,13 @@ struct Jeu : JeuP {
     mutating func donne_piece(piece: Piece, donneur: Joueur) {
         // Retirer la pièce de la réserve
         var i : Int = 0
+        //trouver la pièce dans la réserve
+        //invarient : pour tout n < i la pièce donné n'est pas égale à piece voulu
         while i < pieces_restantes.count && pieces_restantes[i] != piece{
             i += 1
         }
         if i < pieces_restantes.count {
+            //décaler les éléments pour supprimer la pièce
             for j in i..<(pieces_restantes.count - 1) {
                 pieces_restantes[j] = pieces_restantes[j + 1]
             }
@@ -89,7 +95,7 @@ struct Jeu : JeuP {
         }
     }
 
-    mutating func tour(x: Int, y: Int, piece: Piece) {
+    mutating func tour(x: Int, y: Int) {
         // Placer la pièce du joueur actuel sur le plateau
         if let piece = joueur_actuel.piece_en_main() {
 
