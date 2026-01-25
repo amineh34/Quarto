@@ -178,7 +178,7 @@ ___________________________________________________
 
 
 
-//donne_piece: Jeu x Piece x Joueur x Joueur -> Jeu 
+//donne_piece: Jeu x Piece x Joueur -> Jeu 
 //(un joueur fait passer une piece de la réserve à la main de l’autre joueur)
 //Precondition: pieces_restantes().count > 0, !jeu_fini, la piece donné est une que renvoie pieces_restantes)
 //Postcond: La pièce est dans joueur.pieces_en_main, change le résultat de pieces_restantes, la Piece donné sera retiré du résultat de piece_restantes
@@ -195,7 +195,7 @@ ___________________________________________________
 
 
 
-//tour: Jeu x int x int -> Jeu 
+//tour: Jeu x int x int x Piece-> Jeu 
 //le joueur actuel, pose la pièce dans sa main à l’endroit qu’il choisit (les coordonnées en paramètres) et donne une des pièces restante à l’autre joueur, mais seulement s’il n’a pas gagné et que le plateau n’est pas rempli. Puis change de joueur.
 //Pre_cond: !jeu_fini, 
 //Postcond: modifie le resultat de pieces_restantes, joueur_actuel, nb_tour, et peut modifier le resultat de jeu_fini si le plateau est rempli ou que quelqu’un a gagné.
@@ -217,7 +217,8 @@ ___________________________________________________
 //Postcond: si renvoie un true, tour ne doit pas se lancer
 //Exemple: j.jeu_fini()==(true,j1)
 
-
+//get_plateau : Jeu -> Plateau
+//fonction qui renvoie le plateau du jeu
 
 
 ___________________________________________________
