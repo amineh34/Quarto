@@ -195,7 +195,7 @@ ___________________________________________________
 
 
 
-//tour: Jeu x int x int x Piece-> Jeu 
+//tour: Jeu x int x int-> Jeu 
 //le joueur actuel, pose la pièce dans sa main à l’endroit qu’il choisit (les coordonnées en paramètres) et donne une des pièces restante à l’autre joueur, mais seulement s’il n’a pas gagné et que le plateau n’est pas rempli. Puis change de joueur.
 //Pre_cond: !jeu_fini, 
 //Postcond: modifie le resultat de pieces_restantes, joueur_actuel, nb_tour, et peut modifier le resultat de jeu_fini si le plateau est rempli ou que quelqu’un a gagné.
