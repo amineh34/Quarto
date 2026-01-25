@@ -19,6 +19,7 @@ func pieceToIndex(piece: Piece) -> Int {
 //fonction qui affiche le plateau dans le terminal
 func afficherPlateau(plateau: Plateau) {
     print("\n   0    1    2    3")
+    // Invariant : Toutes les lignes précédentes ont déjà été affichées dans la console
     for y in 0..<4 {
         var ligne = "\(y) "
         for x in 0..<4 {
