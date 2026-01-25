@@ -1,6 +1,5 @@
 import Foundation
 
-// Protocole définissant le comportement du plateau de Quarto.
 public protocol PlateauProtocol {
     // Invariant: Le plateau est de taille 4x4.
     // est_vide: Plateau -> bool
