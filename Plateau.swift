@@ -1,44 +1,44 @@
 import Foundation
 
-/// Protocole définissant le comportement du plateau de Quarto.
+// Protocole définissant le comportement du plateau de Quarto.
 public protocol PlateauProtocol {
-    /// Invariant: Le plateau est de taille 4x4.
-    /// est_vide: Plateau -> bool
-    /// Renvoie vrai si si .count() == 0
+    // Invariant: Le plateau est de taille 4x4.
+    // est_vide: Plateau -> bool
+    // Renvoie vrai si si .count() == 0
     var estVide: Bool { get }
 
-    /// count: Plateau -> int
-    /// Renvoie le nombre de cases remplies sur le plateau.
+    // count: Plateau -> int
+    // Renvoie le nombre de cases remplies sur le plateau.
     var count: Int { get }
 
-    /// est_rempliPlateau: Plateau -> bool
-    /// Renvoie vrai si le plateau est entièrement recouvert de pièces (count == 16).
+    // est_rempliPlateau: Plateau -> bool
+    // Renvoie vrai si le plateau est entièrement recouvert de pièces (count == 16).
     var estRempliPlateau: Bool { get }
 
-    /// Accède à la case aux coordonnées données.
-    /// Précondition : 0 <= line < 4, 0 <= column < 4.
-    /// get : p[a,b].
+    // Accède à la case aux coordonnées données.
+    // Précondition : 0 <= line < 4, 0 <= column < 4.
+    // get : p[a,b].
     subscript(line: Int, column: Int) -> CaseProtocol { get }
 
-    /// Modifie ce qu'il y a dans la case en (line, column).
-    /// p[a,b] = Piece
-    /// Précondition : La case doit être vide.
+    // Modifie ce qu'il y a dans la case en (line, column).
+    // p[a,b] = Piece
+    // Précondition : La case doit être vide.
     mutating func placer(piece: PieceProtocol, at line: Int, column: Int)
 
-    /// est_gagnant: Plateau x Int x Int -> bool
-    /// Vérifie si la pièce placée aux coos données crée une ligne, colonne ou diagonale gagnante.
-    /// Renvoie vrai si il existe un attribut qui est pareil pour les 4 pièces.
+    // est_gagnant: Plateau x Int x Int -> bool
+    // Vérifie si la pièce placée aux coos données crée une ligne, colonne ou diagonale gagnante.
+    // Renvoie vrai si il existe un attribut qui est pareil pour les 4 pièces.
     func estGagnant(at line: Int, column: Int) -> Bool
 }
 
 public struct Plateau: PlateauProtocol {
     private var cases: [Case]
 
-    /// Dimensions du plateau
+    // Dimensions du plateau
     private let size = 4
 
-    /// init: -> Plateau
-    /// Crée un plateau vide de 16 cases vides.
+    // init: -> Plateau
+    // Crée un plateau vide de 16 cases vides.
     public init() {
         self.cases = Array(repeating: Case(), count: size * size)
     }
@@ -57,7 +57,7 @@ public struct Plateau: PlateauProtocol {
         return count == 16
     }
 
-    /// Fonction pour trouver index avec coordonnées
+    // Fonction pour trouver index avec coordonnées
     private func index(line: Int, column: Int) -> Int {
         precondition(line >= 0 && line < size, "Index de ligne hors limites")
         precondition(column >= 0 && column < size, "Index de colonne hors limites")
